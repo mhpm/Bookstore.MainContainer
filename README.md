@@ -113,7 +113,41 @@ El desarrollo sigue las reglas definidas en el manual interno de arquitectura [.
 - **.NET SDK**: v10 o superior.
 - **Docker & Docker Compose** (instalado y corriendo).
 
-### 2. Levantar la Infraestructura Backend
+### 2. Clonar los Repositorios del Proyecto
+Este repositorio actúa como el orquestador central del proyecto. Para que funcione correctamente, debes clonar los siguientes repositorios de frontend, servicios y biblioteca compartida **dentro de la carpeta raíz de este proyecto** (la misma carpeta donde se encuentra este [README.md](file:///c:/Users/miche/Desktop/Bookstore/README.md) y [docker-compose.yml](file:///c:/Users/miche/Desktop/Bookstore/docker-compose.yml)).
+
+Asegúrate de clonar cada uno con el nombre de carpeta exacto especificado a continuación para que la configuración de Docker Compose y el compilador de .NET puedan resolver las dependencias locales:
+
+*   **Frontend (Angular SPA)**:
+    *   **Repositorio**: `https://github.com/mhpm/BookStore.Frontend`
+    *   **Comando**:
+        ```bash
+        git clone https://github.com/mhpm/BookStore.Frontend Bookstore.Frontend
+        ```
+    *   **Descripción**: La interfaz web interactiva para el usuario. Permite explorar libros en el catálogo, agregar y actualizar artículos del carrito de compras (con lógica reactiva mediante Angular Signals) y realizar el checkout.
+*   **Inventory Service (Microservicio de Inventario)**:
+    *   **Repositorio**: `https://github.com/mhpm/Bookstore.InventoryService`
+    *   **Comando**:
+        ```bash
+        git clone https://github.com/mhpm/Bookstore.InventoryService Bookstore.InventoryService
+        ```
+    *   **Descripción**: Microservicio backend en .NET 10 encargado del catálogo de libros, almacén de stock y control de existencias. Escucha eventos asíncronos en RabbitMQ para decrementar el stock cuando se procesa una compra.
+*   **Order Service (Microservicio de Pedidos)**:
+    *   **Repositorio**: `https://github.com/mhpm/Bookstore.OrderService`
+    *   **Comando**:
+        ```bash
+        git clone https://github.com/mhpm/Bookstore.OrderService Bookstore.OrderService
+        ```
+    *   **Descripción**: Microservicio backend en .NET 10 responsable de procesar los pedidos, registrar detalles de facturación/dirección, y publicar eventos del negocio como `OrderCreatedEvent` tras una compra exitosa.
+*   **Shared Library (Biblioteca Compartida)**:
+    *   **Repositorio**: `https://github.com/mhpm/Bookstore.Shared`
+    *   **Comando**:
+        ```bash
+        git clone https://github.com/mhpm/Bookstore.Shared Bookstore.Shared
+        ```
+    *   **Descripción**: Biblioteca de clases en .NET que unifica la definición de eventos de integración compartidos entre los servicios de pedidos e inventario, permitiendo que la mensajería mediante MassTransit esté fuertemente tipada.
+
+### 3. Levantar la Infraestructura Backend
 Ejecuta el siguiente comando en la raíz del proyecto para iniciar las bases de datos locales, el broker de RabbitMQ y las APIs backend:
 
 ```bash
@@ -126,7 +160,7 @@ Esto desplegará los siguientes servicios en tu máquina local:
 - **Inventory Service API** (Disponible en [http://localhost:8081](http://localhost:8081))
 - **Order Service API** (Disponible en [http://localhost:8082](http://localhost:8082))
 
-### 3. Levantar el Frontend Angular
+### 4. Levantar el Frontend Angular
 En otra terminal, navega al directorio del cliente Angular e inicia el servidor de desarrollo:
 
 ```bash
