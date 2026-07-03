@@ -1,0 +1,46 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Order Service",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-order-service",
+      "program": "${workspaceFolder}/Bookstore.OrderService/src/OrderService/bin/Debug/net10.0/OrderService.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/Bookstore.OrderService/src/OrderService",
+      "stopAtEntry": false,
+      "console": "internalConsole",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ConnectionStrings__DefaultConnection": "Host=aws-1-us-east-1.pooler.supabase.com;Database=postgres;Username=postgres.jhsgqfsavaxuoqixwlse;Password=9P28Gs4smKxiwqbR;SSL Mode=Require;Trust Server Certificate=true",
+        "ASPNETCORE_URLS": "http://localhost:8082"
+      }
+    },
+    {
+      "name": "Debug Inventory Service",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build-inventory-service",
+      "program": "${workspaceFolder}/Bookstore.InventoryService/src/InventoryService/bin/Debug/net10.0/InventoryService.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/Bookstore.InventoryService/src/InventoryService",
+      "stopAtEntry": false,
+      "console": "internalConsole",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development",
+        "ConnectionStrings__DefaultConnection": "Host=aws-1-us-east-1.pooler.supabase.com;Database=postgres;Username=postgres.ybljhcawaqkeogkybkxp;Password=SfBk062FktTlpIFh;SSL Mode=Require;Trust Server Certificate=true",
+        "ASPNETCORE_URLS": "http://localhost:8081"
+      }
+    }
+  ],
+  "compounds": [
+    {
+      "name": "Debug All Services",
+      "configurations": [
+        "Debug Order Service",
+        "Debug Inventory Service"
+      ]
+    }
+  ]
+}

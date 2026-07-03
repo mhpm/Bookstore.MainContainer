@@ -1,1 +1,11 @@
 .env
+.vs/
+bin/
+obj/
+node_modules/
+dist/
+out/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
